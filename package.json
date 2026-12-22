@@ -1,31 +1,49 @@
 {
-  "name": "metlamarc",
+  "name": "metlamarc-group",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "typecheck": "tsc --noEmit",
+    "verify:db": "node scripts/verify-mongo.mjs",
+    "migrate:mongo": "node scripts/migrate-supabase-to-mongo.mjs",
+    "admin:user": "node scripts/admin-user.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
+    "bcryptjs": "^3.0.3",
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",
+    "lucide-react": "^1.95.0",
+    "mongodb": "^8.0.0",
+    "next": "^16.5.3",
+    "nodemailer": "^10.6.10",
+    "otpauth": "^9.6.0",
+    "qrcode": "^1.5.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-router-dom": "^7.18.3"
+    "react-router-dom": "^7.18.3",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.1",
     "eslint": "^9.39.4",
     "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
-    "vite": "^8.0.1"
+    "pg": "^8.23.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
   }
 }

@@ -1,0 +1,41 @@
+# Metlamarc Group: Next.js server (public website + client/admin portal API).
+#
+# The site now needs a server (MongoDB is only reachable from the server), so
+# it runs as a Node web service instead of the old static site. Render cannot
+# convert a static site in place: this creates a NEW service. Keep the old
+# static service "metlamarc-site" running until the new one is verified, then
+# move the custom domain and suspend the old one. See docs/MONGODB-MIGRATION.md.
+services:
+  - type: web
+    name: metlamarc-app
+    runtime: node
+    plan: starter # stays awake; the free plan sleeps and makes first loads slow
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: MONGODB_DB
+        value: metlamarc
+      # Secrets: set these in the Render dashboard (never in Git).
+      - key: MONGODB_URI
+        sync: false
+      - key: SITE_URL # e.g. https://metlamarc.com (used in email links)
+        sync: false
+      - key: SUPABASE_URL # file storage only
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY # file storage only; server side
+        sync: false
+      # Optional outgoing email for password resets and confirmations.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
